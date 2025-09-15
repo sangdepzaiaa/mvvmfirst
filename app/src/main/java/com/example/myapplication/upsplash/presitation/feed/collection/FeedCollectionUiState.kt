@@ -4,31 +4,29 @@ import com.example.myapplication.upsplash.data.response.CollectionItemResponse
 import com.squareup.moshi.Json
 
 sealed interface FeedCollectionUiState{
-    data object FirstPageLoading : FeedCollectionUiState
-    data object FirstPageError : FeedCollectionUiState
+    data object FirstPageLoading: FeedCollectionUiState
+    data object FirstPageError: FeedCollectionUiState
     data class Content(
         val item: List<CollectionsItem>,
         val currentPage: Int,
-        val nextPageState:NextPageState,
+        val nextPageState:NextPageState
     ):FeedCollectionUiState
 
     data class CollectionsItem(
         val id:String,
-        val title:String,
+        val title: String,
         val description:String,
         val photocover:String
     ):FeedCollectionUiState
 
+
     enum class NextPageState {
         LOADING,
         ERROR,
-        IDLE,
-        NO_MORE_ITEMS
+        NO_MORE_ITEMS,
+        IDLE
     }
-
-
 }
-
 
 
 

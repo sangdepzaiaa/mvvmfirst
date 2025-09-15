@@ -14,11 +14,21 @@ import com.example.myapplication.upsplash.presitation.feed.photo.FeedPhotoFragme
 import com.example.myapplication.upsplash.presitation.search.SearchhFragment
 import com.google.android.material.tabs.TabLayoutMediator
 import androidx.fragment.app.add
+import com.example.myapplication.upsplash.ShareBitweenFragmentinActivity
+import com.example.myapplication.upsplash.UserRepository
 import com.google.android.material.tabs.TabLayout.ViewPagerOnTabSelectedListener
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
-class FeedsFragment:BaseFragment1WithViewBinding<FragmentFeedsBinding>(
+@AndroidEntryPoint
+class FeedsFragment :BaseFragment1WithViewBinding<FragmentFeedsBinding>(
     inflateViewBinding = FragmentFeedsBinding::inflate,
 ){
+    @Inject
+    internal lateinit var userRepository: UserRepository
+
+    @Inject
+    internal  lateinit var shareBitweenFragmentinActivity: ShareBitweenFragmentinActivity
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.searchButton.setOnClickListener {
@@ -32,11 +42,13 @@ class FeedsFragment:BaseFragment1WithViewBinding<FragmentFeedsBinding>(
             }
         }
         setupViewPager()
+        println(">>> Fragment userRepository $userRepository")
+        shareBitweenFragmentinActivity.doSomething()
     }
 
     private fun setupViewPager() {
         binding.viewPager.run {
-            adapter = viewpagerAdapter(this@FeedsFragment)
+            adapter = viewPagerAdapter(this@FeedsFragment)
 
             TabLayoutMediator(
                 binding.tabsLayout,
@@ -53,16 +65,17 @@ class FeedsFragment:BaseFragment1WithViewBinding<FragmentFeedsBinding>(
     }
 }
 
-class viewpagerAdapter(fragment: Fragment):FragmentStateAdapter(fragment) {
+private class viewPagerAdapter(fragment: Fragment):FragmentStateAdapter(fragment){
     override fun getItemCount(): Int {
         return 2
     }
 
     override fun createFragment(position: Int): Fragment {
-        return when(position){
+        return  when(position){
             0 -> FeedCollectionFragment.newInstance()
             1 -> FeedPhotoFragment.newInstance()
             else -> error("error $position")
         }
     }
+
 }

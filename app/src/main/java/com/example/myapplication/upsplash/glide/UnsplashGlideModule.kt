@@ -1,5 +1,6 @@
 package com.example.myapplication.upsplash.glide
 
+import android.app.Application
 import android.content.Context
 import com.bumptech.glide.Glide
 import com.bumptech.glide.Registry
@@ -8,23 +9,83 @@ import com.bumptech.glide.integration.okhttp3.OkHttpUrlLoader
 import com.bumptech.glide.load.model.GlideUrl
 import com.bumptech.glide.module.AppGlideModule
 import com.example.myapplication.upsplash.UnsplashServiceLocator
+import dagger.hilt.EntryPoint
+import dagger.hilt.InstallIn
+import dagger.hilt.android.AndroidEntryPoint
+import dagger.hilt.android.EntryPointAccessors
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.components.SingletonComponent
 import okhttp3.OkHttpClient
 import java.io.InputStream
 
-@GlideModule
-class UnsplashGlideModule : AppGlideModule() {
-    override fun registerComponents(context: Context, glide: Glide, registry: Registry) {
-        super.registerComponents(context, glide, registry)
+//@GlideModule
+//class UnsplashGlideModule :AppGlideModule(){
+//    override fun registerComponents(context: Context, glide: Glide, registry: Registry) {
+//        super.registerComponents(context, glide, registry)
+//
+//        val glidemodule: Unsplashglideentrypoint =
+//            EntryPointAccessors.fromApplication<Unsplashglideentrypoint>(context.applicationContext)
+//
+//        registry.replace(
+//            GlideUrl::class.java,
+//            InputStream::class.java,
+//            OkHttpUrlLoader.Factory(
+//                glidemodule.okHttpClient
+//            )
+//        )
+//    }
+//}
+//
+//@EntryPoint
+//@InstallIn(SingletonComponent::class)
+//internal interface Unsplashglideentrypoint{
+//    val okHttpClient:OkHttpClient
+//}
+//
 
-        registry.replace(
-            GlideUrl::class.java,
-            InputStream::class.java,
-            OkHttpUrlLoader.Factory(
-                UnsplashServiceLocator.okHttpClient
-            )
-        )
-    }
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//@GlideModule
+//class UnsplashGlideModule : AppGlideModule() {
+//    override fun registerComponents(context: Context, glide: Glide, registry: Registry) {
+//        super.registerComponents(context, glide, registry)
+//
+//        val glideModule : Unsplashglideentrypoint =
+//            EntryPointAccessors.fromApplication<Unsplashglideentrypoint>(context.applicationContext)
+//
+//        registry.replace(
+//            GlideUrl::class.java,
+//            InputStream::class.java,
+//            OkHttpUrlLoader.Factory(
+//                glideModule.okHttpClient
+//            )
+//        )
+//    }
+//}
+//
+//@EntryPoint
+//@InstallIn(SingletonComponent::class)
+//internal interface Unsplashglideentrypoint{
+//    val okHttpClient:OkHttpClient
+//}
 //Unsplash API yêu cầu tất cả request (bao gồm cả ảnh) phải có header sau:
 //Authorization: Client-ID YOUR_ACCESS_KEY
 //Khi bạn dùng Glide để tải ảnh từ Unsplash như:

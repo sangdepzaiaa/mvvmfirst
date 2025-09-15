@@ -1,13 +1,15 @@
 package com.example.myapplication.upsplash
 
 import android.app.Application
+import dagger.hilt.android.HiltAndroidApp
 
-class UnsplashApplication : Application(){
-    override fun onCreate() {
-        super.onCreate()
-        UnsplashServiceLocator.initwith(this)
-    }
-}
+//@HiltAndroidApp
+//class UnsplashApplication : Application()
+////    override fun onCreate() {
+////        super.onCreate()
+////        UnsplashServiceLocator.initwith(this)
+////    }
+//}
 
 
 

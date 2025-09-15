@@ -19,7 +19,7 @@
         tools:ignore="ScopedStorage" />
 
     <application
-        android:name="com.example.myapplication.upsplash.UnsplashApplication"
+        android:name=".unsplash2.UnsplashApplication2"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -30,19 +30,35 @@
         android:theme="@style/Theme.MyApplication"
         tools:targetApi="31">
         <activity
-            android:name=".upsplash.UnsplashMainActivity"
+            android:name=".demo_navigation.DemonavigationActivity"
+            android:exported="true">
+
+        </activity>
+        <activity
+            android:name=".unsplash3koin.UnsplashMainActivity3"
+            android:exported="false" />
+        <activity
+            android:name=".unsplash2.UnsplashMainActivity2"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
+
+
+
         </activity>
+
         <activity
-            android:name=".gson_moshi.okhttp_demo.demookhttpActivity"
+            android:name=".upsplash.UnsplashMainActivity"
             android:exported="true">
 
         </activity>
+        <activity
+            android:name=".gson_moshi.okhttp_demo.demookhttpActivity"
+            android:exported="true" />
         <activity
             android:name=".gson_moshi.gsonmosshiActivity"
             android:exported="false" />
@@ -60,13 +76,10 @@
             android:exported="false" />
         <activity
             android:name=".Fragments.DemoFragment"
-            android:exported="false" />
+            android:exported="true"></activity>
         <activity
             android:name=".MainActivity"
-
-            android:exported="true" >
-
-        </activity>
+            android:exported="true" />
     </application>
 
 </manifest>

@@ -1,6 +1,5 @@
 package com.example.myapplication.mvvm
 
-import com.example.myapplication.upsplash.data.UnsplashApiService
 import com.squareup.moshi.Moshi
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor

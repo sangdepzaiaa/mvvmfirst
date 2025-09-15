@@ -8,66 +8,68 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
+import com.bumptech.glide.RequestManager
 import com.example.myapplication.Fragments.BaseFragment1WithViewBinding
 import com.example.myapplication.Fragments.DemoFragment
 import com.example.myapplication.databinding.FragmentSearchPhotoBinding
+
+
 import com.example.myapplication.upsplash.UnsplashServiceLocator
 import com.example.myapplication.upsplash.presitation.feed.collection.FeedCollectionItemAdapter
 import com.example.myapplication.upsplash.presitation.feed.collection.FeedCollectionUiState
 import com.example.myapplication.upsplash.presitation.search.SearchViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
-class SearchPhotoFragment :BaseFragment1WithViewBinding<FragmentSearchPhotoBinding>(
+@AndroidEntryPoint
+class SearchPhotoFragment: BaseFragment1WithViewBinding<FragmentSearchPhotoBinding>(
     inflateViewBinding = FragmentSearchPhotoBinding::inflate,
-) {
+){
     private val vm by activityViewModels<SearchViewModel>(
-        factoryProducer = {
-            viewModelFactory {
-                addInitializer(SearchViewModel::class) {
-                    SearchViewModel(unsplashApiService = UnsplashServiceLocator.unsplashApiService)
-                }
-
-            }
-        }
+//        factoryProducer = {
+//            viewModelFactory {
+//                addInitializer(SearchViewModel::class){
+//                    SearchViewModel(unsplashApiService = UnsplashServiceLocator.unsplashApiService)
+//                }
+//            }
+//        }
     )
-
 
     private val feedCollectionItemAdapter by lazy {
         FeedCollectionItemAdapter(
-            onClick = ::onClick,
+            onCLick = ::onClick,
             requestManager = Glide.with(this@SearchPhotoFragment)
         )
     }
 
     private fun onClick(collectionsItem: FeedCollectionUiState.CollectionsItem) {
-        startActivity(Intent(requireContext(), DemoFragment::class.java))
+        startActivity(Intent(requireContext(),DemoFragment::class.java))
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupView()
-        bindviewmodel()
+        bindViewModel()
     }
+
 
 
     private fun setupView() {
         binding.recyclerview.run {
             setHasFixedSize(true)
-            setItemViewCacheSize(40)
             layoutManager = LinearLayoutManager(context)
             adapter = feedCollectionItemAdapter
         }
     }
 
-    private fun bindviewmodel() {
-        vm.searchResult.observe(viewLifecycleOwner, feedCollectionItemAdapter::submitList)
+    private fun bindViewModel() {
+        vm.liveResult.observe(viewLifecycleOwner,
+            feedCollectionItemAdapter::submitList)
     }
 
-
-    companion object {
+    companion object{
         fun newInstance() = SearchPhotoFragment()
     }
 }
-
 //Thành phần                   	Ý nghĩa	                                              Điều xảy ra khi chạy
 //vm.searchResultLivedata  	LiveData<List<FeedCollectionUiState.CollectionsItem>>     Mỗi khi ViewModel emit
 //                            – danh sách kết quả tìm kiếm do SearchViewModel phát.     list mới (sau khi người dùng tìm),

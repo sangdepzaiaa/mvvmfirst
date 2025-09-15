@@ -2,21 +2,29 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:orientation="vertical"
     android:layout_height="match_parent"
-    tools:context=".demoviewModel.SecondFragment3">
+    android:orientation="vertical"
+    android:background="@color/black"
+    tools:context=".demo_navigation.SecondFragment4">
 
     <!-- TODO: Update blank fragment layout -->
     <TextView
-        android:id="@+id/text32"
+        android:id="@+id/txv4"
         android:layout_width="match_parent"
         android:layout_height="100dp"
         android:text="@string/hello_blank_fragment" />
     <Button
-        android:id="@+id/btn"
+        android:id="@+id/btn3"
         android:layout_width="100dp"
         android:layout_height="100dp"
         android:background="#D3AA31"
-        android:text="to 2"/>
+        android:text="To 3"/>
+
+    <Button
+        android:id="@+id/btnback"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:background="#D3AA31"
+        android:text="back"/>
 
 </LinearLayout>

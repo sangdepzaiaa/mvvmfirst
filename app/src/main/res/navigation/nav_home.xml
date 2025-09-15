@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_home"
+    app:startDestination="@id/firstFragment4">
+
+
+    <fragment
+        android:id="@+id/firstFragment4"
+        android:name="com.example.myapplication.demo_navigation.FirstFragment4"
+        android:label="fragment_first4"
+        tools:layout="@layout/fragment_first4" >
+        <action
+            android:id="@+id/action_firstFragment4_to_secondFragment4"
+            app:destination="@id/secondFragment4" />
+        <action
+            android:id="@+id/action_firstFragment4_to_secondgraph"
+            app:destination="@id/secondgraph" />
+    </fragment>
+    <fragment
+        android:id="@+id/secondFragment4"
+        android:name="com.example.myapplication.demo_navigation.SecondFragment4"
+        android:label="fragment_second4"
+        tools:layout="@layout/fragment_second4" >
+        <action
+            android:id="@+id/action_secondFragment4_to_thirdFragment4"
+            app:destination="@id/thirdFragment4"
+            app:popUpTo="@+id/firstFragment4"
+            app:popUpToInclusive="false"/>
+    </fragment>
+    <fragment
+        android:id="@+id/thirdFragment4"
+        android:name="com.example.myapplication.demo_navigation.ThirdFragment4"
+        android:label="fragment_third4"
+        tools:layout="@layout/fragment_third4" >
+        <action
+            android:id="@+id/action_thirdFragment4_to_fourthFragment4"
+            app:destination="@id/fourthFragment4" />
+    </fragment>
+    <fragment
+        android:id="@+id/fourthFragment4"
+        android:name="com.example.myapplication.demo_navigation.FourthFragment4"
+        android:label="fragment_fourth4"
+        tools:layout="@layout/fragment_fourth4" />
+
+    <navigation
+        android:id="@+id/secondgraph"
+        app:startDestination="@+id/thirdFragment4">
+        <fragment
+            android:id="@+id/thirdFragment4"
+            android:name="com.example.myapplication.demo_navigation.ThirdFragment4"
+            android:label="fragment_thi4"/>
+    </navigation>
+
+
+</navigation>

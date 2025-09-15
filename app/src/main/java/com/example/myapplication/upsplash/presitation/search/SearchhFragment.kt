@@ -20,35 +20,45 @@ import com.example.myapplication.upsplash.presitation.feed.collection.FeedCollec
 import com.example.myapplication.upsplash.presitation.search.photo.SearchPhotoFragment
 import com.example.myapplication.upsplash.presitation.search.user.SearchUserFragment
 import com.google.android.material.tabs.TabLayoutMediator
+import dagger.hilt.android.AndroidEntryPoint
 
-
-class SearchhFragment:BaseFragment1WithViewBinding<FragmentSearchhBinding>(
+@AndroidEntryPoint
+class SearchhFragment :BaseFragment1WithViewBinding<FragmentSearchhBinding>(
     inflateViewBinding = FragmentSearchhBinding::inflate,
 ){
     private val vm by activityViewModels<SearchViewModel>(
-        factoryProducer = {
-            viewModelFactory {
-                addInitializer(SearchViewModel::class){
-                    SearchViewModel(unsplashApiService = UnsplashServiceLocator.unsplashApiService)
-                }
-            }
-        }
+//        factoryProducer = {
+//            viewModelFactory {
+//                addInitializer(SearchViewModel::class){
+//                    SearchViewModel(unsplashApiService = UnsplashServiceLocator.unsplashApiService)
+//                }
+//            }
+//        }
     )
 
+//    private val feedCollectionItemAdapter by lazy {
+//        FeedCollectionItemAdapter(
+//            onCLick = ::onClick,
+//            requestManager = Glide.with(this@SearchhFragment)
+//        )
+//    }
+//
+//    private fun onClick(collectionsItem: FeedCollectionUiState.CollectionsItem) {
+//       startActivity(Intent(requireContext(),DemoFragment::class.java))
+//    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupView()
-        setViewpager()
+        setupViewGer()
     }
 
-
     private fun setupView() {
-            binding.toolbar.setOnClickListener {
+        binding.run {
+            toolbar.setOnClickListener {
                 parentFragmentManager.popBackStack()
             }
-
-            binding.searchEditText.addTextChangedListener(object : TextWatcher{
+            searchEditText.addTextChangedListener(object : TextWatcher{
                 override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
 
                 }
@@ -58,32 +68,32 @@ class SearchhFragment:BaseFragment1WithViewBinding<FragmentSearchhBinding>(
                 }
 
                 override fun afterTextChanged(p0: Editable?) {
-                   vm.setQuery(p0.toString())
+                    vm.setQuery(p0.toString())
                 }
 
             })
+        }
     }
 
-    fun setViewpager(){
+    private fun setupViewGer() {
         binding.viewpager.run {
-            adapter = viewPagerAdapter(this@SearchhFragment)
+            adapter = viewpagerAdapter(this@SearchhFragment)
 
             TabLayoutMediator(
                 binding.tablayout,
                 this
-            ){tab,posotion ->
-                tab.text = when(posotion){
+            ){tab, position ->
+                tab.text = when(position){
                     0 -> "Photos"
-                    1 -> "users"
-                    else -> error("error $posotion")
+                    1 -> "Users"
+                    else -> error("error $position")
                 }
-
             }.attach()
         }
     }
 }
 
-class viewPagerAdapter(fragment: Fragment):FragmentStateAdapter(fragment){
+private class viewpagerAdapter(fragment: Fragment):FragmentStateAdapter(fragment){
     override fun getItemCount(): Int {
         return 2
     }

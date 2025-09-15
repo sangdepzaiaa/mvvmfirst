@@ -1,24 +1,25 @@
 package com.example.myapplication.upsplash.presitation.feed.collection
 
-import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.myapplication.upsplash.data.UnsplashApiService
-import com.example.myapplication.upsplash.data.response.CollectionsItemRp
 import com.example.myapplication.upsplash.data.response.CollectionsItemsRp
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class feedcollectionViewModel(val unsplashApiService: UnsplashApiService):ViewModel(){
+@HiltViewModel
+class feedcollectionViewModel @Inject constructor(val unsplashApiService: UnsplashApiService): ViewModel(){
 
     companion object{
-        const val LOG_TAG = "TEN"
-
         const val PER_PAGE = 30
 
-        fun getNextPageState(pageSize: Int): FeedCollectionUiState.NextPageState{
+        val LOGTAG = feedcollectionViewModel::class.java.name
+
+        fun getNextPageState(pageSize: Int):FeedCollectionUiState.NextPageState{
             return if (pageSize < PER_PAGE){
                 FeedCollectionUiState.NextPageState.NO_MORE_ITEMS
             }else{
@@ -26,26 +27,27 @@ class feedcollectionViewModel(val unsplashApiService: UnsplashApiService):ViewMo
             }
         }
     }
-    private val mutableLiveData = MutableLiveData<FeedCollectionUiState>(FeedCollectionUiState.FirstPageLoading)
+
+    val mutableLiveData = MutableLiveData<FeedCollectionUiState>(FeedCollectionUiState.FirstPageLoading)
     val liveData:LiveData<FeedCollectionUiState> get() = mutableLiveData
 
     init {
-        loadFirstPage()
+        loadingFirstPage()
     }
 
-    fun loadFirstPage(){
+     fun loadingFirstPage() {
         viewModelScope.launch {
             try {
                 mutableLiveData.value = FeedCollectionUiState.FirstPageLoading
-                val respond = unsplashApiService.getCollections(1, PER_PAGE)
-                val collectiond = respond.map { it.toUIitems() }
+                val collectionn = unsplashApiService.getCollections(page = 1, perPage = PER_PAGE)
+                val respond = collectionn.map { it.toUIitems() }
 
                 mutableLiveData.value = FeedCollectionUiState.Content(
-                    item = collectiond,
+                    item = respond,
                     currentPage = 1,
-                    nextPageState = getNextPageState(pageSize = collectiond.size)
+                    nextPageState = getNextPageState(pageSize = respond.size)
                 )
-            }catch (e: CancellationException){
+            }catch (e : CancellationException){
                 throw e
             }catch (e: Exception){
                 mutableLiveData.value = FeedCollectionUiState.FirstPageError
@@ -53,51 +55,51 @@ class feedcollectionViewModel(val unsplashApiService: UnsplashApiService):ViewMo
         }
     }
 
-    fun loadNextPage(){
-        when(val currentState = mutableLiveData.value!!){
-            FeedCollectionUiState.FirstPageLoading,
-            FeedCollectionUiState.FirstPageError,
-            -> return
+    fun loadNextPageState(){
+       when(val currentState = mutableLiveData.value!!){
+           FeedCollectionUiState.FirstPageLoading,
+           FeedCollectionUiState.FirstPageError,
+           ->return
 
-            is FeedCollectionUiState.Content ->
-                when(currentState.nextPageState){
-                    FeedCollectionUiState.NextPageState.LOADING -> return
-                    FeedCollectionUiState.NextPageState.NO_MORE_ITEMS -> return
-                    FeedCollectionUiState.NextPageState.ERROR -> return
-                    FeedCollectionUiState.NextPageState.IDLE ->
-                        loadNextPageInternal(currentState)
-                }
-            else -> error("error")
-
-        }
+           is FeedCollectionUiState.Content -> {
+               when(currentState.nextPageState){
+                   FeedCollectionUiState.NextPageState.LOADING ->return
+                   FeedCollectionUiState.NextPageState.NO_MORE_ITEMS ->return
+                   FeedCollectionUiState.NextPageState.ERROR -> return
+                   FeedCollectionUiState.NextPageState.IDLE ->
+                       loadNextPageInternal(currentState)
+               }
+           }
+           else -> error("error")
+       }
     }
 
     private fun loadNextPageInternal(currentState: FeedCollectionUiState.Content) {
-         viewModelScope.launch {
-             try {
-                 mutableLiveData.value = currentState.copy(
-                     nextPageState = FeedCollectionUiState.NextPageState.LOADING
-                 )
-                 val nextPage = currentState.currentPage + 1
-                 val response = unsplashApiService.getCollections(nextPage, PER_PAGE)
-                 val collectionn = response.map { it.toUIitems() }
+      viewModelScope.launch {
+          try {
+              mutableLiveData.value = currentState.copy(
+                  nextPageState = FeedCollectionUiState.NextPageState.LOADING
+              )
+              val nextPage = currentState.currentPage + 1
+              val collection = unsplashApiService.getCollections(page = nextPage, perPage = PER_PAGE)
+              val respon = collection.map { it.toUIitems() }
 
-                 mutableLiveData.value = currentState.copy(
-                     item = (currentState.item + collectionn).distinctBy { it.id },
-                     currentPage = nextPage,
-                     nextPageState = getNextPageState(pageSize = collectionn.size)
-                 )
-             }catch (e: CancellationException){
-                 throw e
-             }catch (e: Exception){
-                 mutableLiveData.value = currentState.copy(
-                     nextPageState = FeedCollectionUiState.NextPageState.ERROR
-                 )
-             }
-         }
+              mutableLiveData.value = currentState.copy(
+                  item = (currentState.item + respon).distinctBy { it.id },
+                  currentPage = nextPage,
+                  nextPageState = getNextPageState(pageSize = respon.size)
+              )
+          }catch (e :CancellationException){
+             throw e
+          }catch (e: Exception){
+              mutableLiveData.value = currentState.copy(
+                 nextPageState = FeedCollectionUiState.NextPageState.ERROR
+              )
+          }
+      }
     }
 
-    fun CollectionsItemsRp.toUIitems() : FeedCollectionUiState.CollectionsItem{
+    private fun CollectionsItemsRp.toUIitems(): FeedCollectionUiState.CollectionsItem{
         return FeedCollectionUiState.CollectionsItem(
             id = id,
             title = title,
@@ -108,6 +110,7 @@ class feedcollectionViewModel(val unsplashApiService: UnsplashApiService):ViewMo
 
 
 }
+
 
 
 //class feedcollectionViewModel(val apiService: UnsplashApiService) : ViewModel() {

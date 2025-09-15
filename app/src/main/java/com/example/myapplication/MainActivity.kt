@@ -2,6 +2,7 @@ package com.example.myapplication
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import android.widget.Toast
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -14,10 +15,12 @@ import com.example.myapplication.mvvm.CollectionAdapter
 import com.example.myapplication.mvvm.CollectionRepository
 import com.example.myapplication.mvvm.CollectionViewModel
 import com.example.myapplication.mvvm.CollectionViewModelFactory
+import com.example.myapplication.unsplash3koin.di.MySharePreferences
 import com.example.myapplication.upsplash.UnsplashServiceLocator
 import com.example.myapplication.upsplash.presitation.feed.collection.FeedCollectionItemAdapter
 import com.example.myapplication.upsplash.presitation.feed.collection.FeedCollectionUiState
 import com.example.myapplication.upsplash.presitation.feed.collection.feedcollectionViewModel
+import org.koin.android.ext.android.inject
 
 class MainActivity : AppCompatActivity() {
 
@@ -26,9 +29,11 @@ class MainActivity : AppCompatActivity() {
     }
     private lateinit var viewModel: CollectionViewModel
     private lateinit var adapter: FeedCollectionItemAdapter
+//    private val share: MySharePreferences by inject()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(binding.root)
+//        Log.d("searchfragment","oncreate: ${share.hashCode()}")
 
 //        val recycler = findViewById<RecyclerView>(R.id.recyclerView)
 //        recycler.layoutManager = LinearLayoutManager(this)
