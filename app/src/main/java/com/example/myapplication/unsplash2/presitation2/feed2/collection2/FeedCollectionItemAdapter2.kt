@@ -68,6 +68,6 @@ class FeedCollectionItemAdapter2(
             }
         }
 
-    }
+
 
 }
